@@ -1,0 +1,1435 @@
+--- PAGE 1 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 1:
+INTRODUCTION
+1.1 Introduction to the Area
+Domain Background
+Personal taxation and money management form a part of every working individual’s financial 
+life. A salaried person or freelancer has to track income from several sources, collect 
+documents such as bank statements, salary slips, Form 16 and investment proofs, choose 
+between tax regimes, claim eligible deductions and file a return before the due date. Each of 
+these steps depends on tax rules that change often and that are written in complex legal 
+language.
+Current Scenario
+Most individuals still handle these tasks manually, using spreadsheets, paper records, online 
+calculators or the help of a tax professional once a year. Documents are collected late, entries 
+are typed in by hand and deductions are often claimed without knowing which options are 
+available. Conventional tax calculators compute a figure from the values entered but do not 
+read documents, do not plan during the year and do not remind the user of advance-tax or filing 
+deadlines.
+This project proposes the Autonomous Tax & Personal Finance Agent: An AI-Driven 
+Assistant for Smarter Tax Planning and Money Management. It combines manual financial 
+data entry, a rule-based tax engine, expense tracking, loan analysis, PDF reports and an AI chat 
+assistant in a web application, while keeping users in control of financial and filing decisions.
+An intelligent system is required that can accept the user’s financial details, apply tax rules 
+correctly, compare the available options and provide useful guidance. Recent large language 
+models (LLMs) can understand questions and converse in plain language, but they are not 
+reliable for exact tax calculations [4]. The solution therefore combines LLM-based assistance 
+with a deterministic tax-rules engine and keeps important financial decisions under the user’s 
+control.
+1.2 Problem Definition
+Managing taxes and personal finances can be complex and time-consuming. Taxpayers must 
+enter salary and deduction details, understand the old and new tax regimes, monitor expenses 
+and compare financial options. Manual calculations and incomplete records can lead to errors 
+or missed deductions. Many tools provide isolated calculations rather than combining tax 
+estimation, expense tracking, loan analysis and financial guidance. This project provides an 
+Dept of ISE, MCE, Hassan
+1
+
+
+--- PAGE 2 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+integrated assistant for tax calculation, personal finance tracking and informed decision-
+making.
+The main limitations of the present situation are:
+1. Complex tax rules: the old versus new regime, deductions and frequent rule changes 
+confuse taxpayers.
+2. Time-consuming effort: collecting documents, computing tax and filing returns takes 
+hours of manual work.
+3. Errors and missed savings: wrong entries and overlooked deductions lead to higher 
+tax or penalties.
+4. No continuous guidance: most tools only calculate once a year; they do not plan or act 
+through the year.
+1.3 Objective of the Project
+The objectives of the Autonomous Tax & Personal Finance Agent project are:
+1. Simplify income and tax-related data collection: salary details, salary breakup, rent 
+paid and deduction and investment details are entered through a single form, validated, 
+and converted into structured inputs, with Basic, HRA, Employee and Employer PF 
+derived automatically.
+2. Calculate tax accurately and compare tax regimes: a rule-based engine computes tax 
+from income and deductions and shows which regime results in lower tax.
+3. Recommend legal tax-saving investments and deductions: the agent suggests 
+eligible deductions and investments based on the user’s income and existing 
+investments.
+4. Track budgets, savings and financial goals: spending is categorised automatically 
+and compared against budgets and savings goals.
+5. Provide AI financial guidance and loan analysis: answer user queries and calculate 
+loan EMIs and affordability to support informed decisions.
+The overall goal is a single intelligent agent that plans, advises and acts on a user’s tax and 
+finances.
+1.4 Scope of the Project
+1.4.1 In-Scope Features
+•
+Manual entry of salary details (annual CTC / gross or monthly gross), with bidirectional 
+sync between the two fields.
+Dept of ISE, MCE, Hassan
+2
+
+
+--- PAGE 3 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+•
+Configurable salary breakup (Basic, HRA, Special Allowance, Other Allowances) with 
+a reconciliation check and an Auto-Balance utility.
+•
+Recommendation of legal tax-saving deductions and investments.
+•
+Statutory EPF calculation (Employee PF and Employer PF at 12% of Basic Salary).
+•
+Old Regime computation: Section 10 exemptions (HRA, LTA, Children Education and 
+Hostel Allowances), the standard deduction, Chapter VI-A deductions (80C, 80D, 
+80CCD(1B), 80CCD(2), 24(b)), slab-based tax, Section 87A rebate and 4% cess.
+•
+New Regime (Section 115BAC) computation: 75,000 standard deduction, 80CCD(2),
+₹
+ 
+revised slabs, Section 87A rebate up to 12,00,000 and marginal relief.
+₹
+•
+Side-by-side comparison of both regimes, showing taxable income, annual tax, monthly 
+TDS and monthly take-home salary.
+•
+An optimal regime recommendation with plain-language statutory explanations (e.g. 
+why tax is zero or why marginal relief applies).
+•
+Support for FY 2025–26 (AY 2026–27), with backward compatibility for FY 2024–25 
+(AY 2025–26).
+•
+Downloadable PDF tax assessment summary, expense categorisation, budgeting and 
+savings-goal tracking.
+1.4.2 Out-of-Scope Features
+•
+Automatic extraction of data from bank statements, salary slips, Form 16 or invoices 
+(all inputs are entered manually).
+•
+Mutual fund and portfolio investment advisory.
+•
+Direct e-filing on the Income Tax portal (proposed as future scope).
+•
+Preparation of ITR forms or filing drafts.
+•
+Business taxes such as GST for freelancers and small businesses.
+•
+Automatic movement of money or payment of tax without the user’s approval.
+1.4.3 Assumptions
+•
+The salary, rent, deduction and investment details entered by the user are correct and 
+complete.
+•
+The user selects the correct financial year, city type (metro or non-metro) and age 
+category (e.g. senior citizen for Section 80D).
+•
+Statutory rules, slabs and limits stored in tax-rules.ts are kept up to date by the 
+administrator or developer.
+Dept of ISE, MCE, Hassan
+3
+
+
+--- PAGE 4 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+•
+The module provides tax estimates for planning and comparison, and the user reviews 
+the results before acting on them.
+•
+Employer PF is contributed by the employer and is not deducted from the employee’s 
+take-home pay.
+1.4.4 Constraints
+•
+Tax rules change frequently (e.g. with each Union Budget), so slabs, rebates and limits 
+must be revised regularly.
+•
+Tax calculations must be performed by a deterministic rule-based engine, not an LLM, 
+because LLMs can make arithmetic and eligibility errors [4].
+•
+Accuracy depends entirely on the correctness of the manually entered inputs.
+•
+Only FY 2025–26 and FY 2024–25 rules are supported.
+•
+Real financial data is sensitive and difficult to obtain, which limits the data available for 
+testing.
+•
+Time and resource limitations for project development.
+Dept of ISE, MCE, Hassan
+4
+
+
+--- PAGE 5 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 2:
+LITERATURE SURVEY
+The literature survey analyses existing research on LLMs for tax and legal reasoning, LLM 
+agents and tool use, financial language models and document understanding, in order to 
+identify the gaps that the Autonomous Tax & Personal Finance Agent is designed to fill. 
+Fourteen papers were studied. They are first grouped by approach and then summarized 
+individually.
+2.1 Existing System Analysis
+2.1.1 Traditional Tax Calculators and Filing Software
+Most tax calculators and filing tools are rule-based and need the user to type in every value. 
+They calculate tax once, at filing time, and do not read documents, track spending during the 
+year or remind the user of upcoming deadlines. Choosing deductions and regimes is left to the 
+user’s own knowledge.
+2.1.2 Personal Finance and Expense Tracking Applications
+Budgeting and expense-tracking applications categorise spending and show monthly 
+summaries. They are usually separate from tax tools, so spending data is not used to plan tax 
+savings.
+2.1.3 Document Understanding and OCR
+Document-understanding models that combine text and layout can read forms and receipts [14]. 
+They automate data capture but need labelled data and do not by themselves provide tax 
+calculation or advice.
+2.1.4 LLMs for Tax and Statutory Reasoning
+Studies show that LLMs have an emerging ability to apply tax law, which improves with newer 
+models, retrieval of legal text and few-shot prompting [1], but that they are unreliable on new 
+statutes [2], on benchmark statutory-reasoning tasks [3] and on exact tax-return calculation [4].
+2.1.5 LLM Agents, Tool Use and Retrieval
+Agent techniques let a language model interleave reasoning with actions [5], call external tools 
+such as calculators [6], retrieve relevant documents [7], generate programs that are executed by 
+an interpreter [8] and reason step by step [9]. These techniques are general-purpose and are not 
+tied to a tax workflow.
+Dept of ISE, MCE, Hassan
+5
+
+
+--- PAGE 6 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+2.1.6 Financial Language Models and Numerical Question Answering
+Finance-specific language models [10], [11] and benchmarks for numerical reasoning over 
+financial documents [12], [13] improve financial text understanding but target company reports 
+and market data rather than an individual taxpayer’s planning.
+2.2 Related Works
+Author 
+Name & 
+Year
+Proposed Method
+Dataset / Domain
+Research Gap
+Outcome / Metrics
+Gundimeda, 
+2025 [1]
+FinRobot: four-layer 
+LLM agent 
+framework with 
+Financial Chain-of-
+Thought
+Market forecasting 
+and document 
+analysis (DOW 30, 
+SSE 50)
+Single-LLM-
+backbone risk; limited 
+transparency and real-
+time scalability
+Coherent, explainable 
+forecasts and analyst-
+style reports across two 
+demo applications
+Venkatesan 
+et al., 2025 
+[2]
+RAG with 
+news/stock agents 
+and GPT-4o
+User financial 
+documents plus 
+live news and 
+stock feeds
+Static, non-adaptive 
+traditional advisory 
+systems
+91% retrieval accuracy; 
+SUS score 84.2; ~3 min 
+45 s latency
+Li, 2025 [3]
+Modular LLM 
+architecture with 
+real-time search
+ESG reports and 
+COMPUSTAT 
+ticker records
+Existing extractors 
+scoped to a single 
+source type
+96% and 95% accuracy, 
+comparable to human 
+experts
+Joshi et al., 
+2025 [4]
+Six-agent 
+hierarchical LLM 
+framework on local 
+Llama 2
+Five Indian banks 
+(HDFC, ICICI, 
+Kotak, SBI, Axis)
+Disjointed, reactive 
+single-model stock 
+analysis
+Evaluated via BLEU, 
+METEOR, BERTScore, 
+sentiment/risk 
+alignment
+Xiong et al., 
+2025 [5]
+On-premise 
+multimodal LLMs 
+(DeepSeek R1, 
+Qwen2.5, GLM-4-
+9B)
+36 metadata 
+models; ~4M 
+vouchers/year, 
+power enterprise
+OCR accuracy, 
+adaptability and post-
+processing limits
+Throughput rose from 
+70 to 130 
+transactions/employee/d
+ay
+Habbal et al., 
+2025 [6]
+Structured literature 
+review of AI in 
+finance
+Credit risk, fraud, 
+robo-advisory, 
+algorithmic trading
+Interpretability, data 
+quality and regulatory 
+fairness gaps
+Catalogued models and 
+gaps across six 
+application areas
+Naveen & 
+Rajkumar, 
+2025 [7]
+On-device Random 
+Forest + BiLSTM-
+CRF + BERT + 
+LLM chatbot
+21,102 labelled 
+SMS messages, 
+3,837 annotated
+Cloud dependency 
+compromises financial 
+data privacy
+99.15% classification, 
+99.61% extraction, 92% 
+categorisation
+Harshitha et 
+al., 2025 [8]
+Random Forest + 
+ARIMA with NLP 
+email categorisation
+Personal 
+transaction and 
+email data 
+(Firebase)
+Static budgeting tools 
+lack prediction and 
+natural interaction
+Conceptual framework 
+combining prediction 
+and NLP interaction
+Johri et al., 
+2024 [9]
+AI (forecasting, 
+fraud detection) 
+integrated with 
+blockchain
+Organisational 
+cash management 
+case studies
+Legacy-system 
+integration and 
+regulatory 
+fragmentation
+Up to 70% faster AP 
+processing; 40% fraud-
+loss reduction
+Dept of ISE, MCE, Hassan
+6
+
+
+--- PAGE 7 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Author 
+Name & 
+Year
+Proposed Method
+Dataset / Domain
+Research Gap
+Outcome / Metrics
+Berger et al., 
+2023 [10]
+Llama-2 
+(7b/13b/70b) vs. 
+GPT-4 for 
+compliance 
+verification
+IFRS and HGB 
+financial-reporting 
+requirements
+Compliance not 
+verified, only 
+passages 
+recommended
+GPT-4 best overall F1; 
+Llama-2-70b best at 
+non-compliance 
+detection
+Table 2.1 Comparative Analysis
+From the survey it is clear that (i) LLMs alone cannot be trusted to calculate tax [2], [4]; (ii) 
+agent techniques such as tool calling, retrieval and program execution can reduce these errors 
+[5]–[8]; and (iii) no surveyed work combines document extraction, a deterministic tax engine, 
+regime comparison, expense tracking, reminders and a chat agent for an individual taxpayer. 
+The Autonomous Tax & Personal Finance Agent is designed to fill this gap.
+Dept of ISE, MCE, Hassan
+7
+
+
+--- PAGE 8 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 3:
+REQUIREMENT ANALYSIS
+Functional requirements describe the actions the system must perform. The core requirements 
+are:
+1. The user enters salary details manually, either as annual CTC / gross salary or as 
+monthly gross salary, and the two fields stay synchronised.
+2. The system allows the salary breakup (Basic, HRA, Special Allowance, Other 
+Allowances) to be configured, validates that the components sum to the gross salary, 
+and offers an Auto-Balance utility to correct any variance.
+3. The system calculates Employee PF and Employer PF at 12% of Basic Salary and 
+ensures Employee PF is not deducted twice.
+4. The system calculates tax under the Old Regime, applying Section 10 exemptions 
+(HRA, LTA, Children Education and Hostel Allowances), the standard deduction, 
+Chapter VI-A deductions (80C, 80D, 80CCD(1B), 80CCD(2), 24(b)), slab rates, 
+Section 87A rebate and 4% cess.
+5. The system calculates tax under the New Regime (Section 115BAC), applying the 
+75,000 standard deduction, 80CCD(2), revised slabs, Section 87A rebate and
+₹
+ 
+marginal relief.
+6. The system compares both regimes side by side, showing taxable income, annual tax, 
+monthly TDS and monthly take-home salary.
+7. The system recommends the optimal regime, with plain-language statutory 
+explanations (for example, why tax is zero or why marginal relief applies).
+8. The system supports FY 2025–26 (AY 2026–27) and FY 2024–25 (AY 2025–26).
+9. The user downloads a PDF tax assessment summary and reviews the results before 
+acting on them.
+3.1 Functional Requirements
+These are detailed below by module.
+3.1.1 User Module
+•
+Enter salary details manually, either as annual CTC / gross salary or as monthly gross 
+salary.
+•
+Configure the salary breakup (Basic as a percentage of gross or a fixed amount, HRA, 
+Special Allowance, Other Allowances) and use the Auto-Balance utility if the 
+components do not sum to the gross salary.
+Dept of ISE, MCE, Hassan
+8
+
+
+--- PAGE 9 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+•
+Enter rent paid, city type (metro or non-metro), LTA, Children Education and Hostel 
+Allowance details for the Old Regime.
+•
+Enter deduction and investment details: Section 80C (PPF, ELSS, LIC, tuition fees), 
+80D (health insurance for self and parents, with senior citizen status), 80CCD(1B), 
+80CCD(2) and 24(b) home loan interest.
+•
+Select the financial year (FY 2025-26 or FY 2024-25) for the calculation.
+•
+View the Old and New Regime results side by side, including taxable income, annual 
+tax, monthly TDS, monthly take-home salary and the recommended regime with its 
+statutory explanation.
+•
+Download the PDF tax assessment summary and review the results before acting on 
+them.
+3.1.2 Data Collection and Processing Module
+•
+Collect salary inputs through the manual entry form (annual CTC / gross or monthly 
+gross) and keep the two fields synchronised.
+•
+Validate and normalise the entered values, such as the salary components, rent paid, 
+deduction amounts and investment amounts, into structured inputs defined in 
+taxtypes.ts.
+•
+Derive the dependent values from the inputs: Basic, HRA, Special and Other 
+Allowances, and Employee and Employer PF at 12% of Basic Salary.
+•
+Check that Basic, HRA, Special Allowance and Other Allowances sum to the gross 
+salary, flag any variance and offer the Auto-Balance utility.
+•
+Apply statutory limits to each entry (for example the 1,50,000 cap under Section 80C,
+₹
+ 
+the Section 80D ceilings and the HRA three-condition minimum) using the rules stored 
+in tax-rules.ts.
+•
+Group the entered amounts by tax category (Section 10 exemptions, Chapter VI-A 
+deductions, and regime-specific deductions) so that they can be passed to the 
+calculation engine for each regime.
+3.1.3 Tax Calculation and Recommendation Module
+•
+Compute taxable income under the Old Regime: gross salary less Section 10 
+exemptions (HRA using the minimum of the three statutory conditions, LTA, Children 
+Education and Hostel Allowances), the 50,000 standard deduction and Chapter VI-A
+₹
+ 
+deductions (80C, 80D, 80CCD(1B), 80CCD(2), 24(b)).
+•
+Compute taxable income under the New Regime (Section 115BAC): gross salary less 
+the 75,000 standard deduction and the 80CCD(2) employer NPS contribution only.
+₹
+Dept of ISE, MCE, Hassan
+9
+
+
+--- PAGE 10 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+•
+Calculate tax liability using the slab rates for each regime, apply the Section 87A rebate 
+(up to 12,500 for the Old Regime and up to 60,000 for the New Regime) and add 4%
+₹
+₹
+ 
+Health and Education Cess.
+•
+Apply marginal relief under the New Regime for income marginally above 12,00,000,
+₹
+ 
+so that tax payable does not exceed the income earned above that threshold.
+•
+Compare both regimes in parallel and recommend the one that saves more, stating the 
+annual and monthly saving (for example, “New Tax Regime saves you 74,568
+₹
+ 
+annually ( 6,214/month)”).
+₹
+•
+Explain the statutory reason behind the result, such as why tax is zero under the Section 
+87A rebate or why marginal relief applies.
+•
+Suggest eligible deductions under the Old Regime (for example, unused Section 80C 
+limit, 80D health insurance, 80CCD(1B) NPS contribution), with the reason for each 
+suggestion.
+•
+Run all calculations in a deterministic rule-based engine (tax-calculator.ts) using the 
+limits and slabs stored in tax-rules.ts, rather than an LLM.
+3.1.4 Loan, Chat and Admin Module
+•
+Generate a downloadable PDF tax assessment summary (tax-report-pdf.ts) covering the 
+salary breakup, EPF, exemptions, deductions, taxable income, annual tax, monthly TDS 
+and monthly take-home salary under both regimes.
+•
+Include the optimal regime recommendation and its statutory explanation in the report, 
+so the user can review the results before acting on them.
+•
+Generate the PDF on the client side using jspdf and jspdf-autotable, so the report is 
+produced directly in the browser.
+•
+The administrator or developer updates the statutory rules (slabs, rebate caps, deduction 
+limits and standard deduction) in tax-rules.ts when the Union Budget or the Income Tax 
+Act changes, and adds a new financial year’s rules alongside the existing ones.
+•
+The administrator or developer monitors the module by verifying calculation outputs 
+against known test cases, such as the zero-tax threshold of 12,75,000 and the marginal
+₹
+ 
+relief example at 12,10,000.
+₹
+•
+Extend the test cases to the other rules, including Employee PF at 12% of Basic Salary, 
+the HRA three-condition minimum for metro and non-metro cities, the 1,50,000 cap
+₹
+ 
+under Section 80C and the Section 80D ceilings.
+3.2 Non-Functional Requirements
+Non-functional requirements describe how well the system must perform its tasks.
+Dept of ISE, MCE, Hassan
+10
+
+
+--- PAGE 11 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+1. Security and privacy of financial data, with encryption and consent-based access.
+2. Accuracy of tax calculation, with rule-based verification of every result.
+3. Fast response for chat and document processing.
+4. Availability of reminders and alerts at the right time.
+5. Scalable database to handle many users and documents.
+6. User-friendly chat-based interface for web and mobile.
+7. Maintainability, so that tax rules can be updated easily.
+3.2.1 Software Requirements
+Layer / Subsystem
+Software Component
+Version
+Operating System
+Windows 10/11 or Ubuntu Linux
+64-bit
+Frontend Framework
+Next.js (App Router)
+16.0+
+UI Library
+React and Tailwind CSS
+React 19 / Tailwind 3.4
+Language
+TypeScript / JavaScript
+TS 5.x / Node.js 20 LTS
+Database
+MySQL Community Server
+8.4 LTS
+Database Driver
+mysql2 Promise Pool API
+3.11+
+AI Service
+Google Gemini API
+1.5 Flash / 2.0
+PDF Generation
+jsPDF and html2canvas
+2.5+
+Table 3.1 Software Requirements
+3.2.2 Hardware Requirements
+Component
+Minimum Specification
+Recommended
+Processor
+Dual-Core 2.0 GHz
+Intel i5 / AMD Ryzen 5
+Memory
+4 GB DDR4
+8 GB DDR4/DDR5
+Storage
+10 GB SSD
+50 GB NVMe SSD
+Display
+1280 x 720
+1920 x 1080 Full HD
+Network
+Broadband 1 Mbps
+High-Speed 10+ Mbps
+Table 3.2 Hardware Requirements
+Dept of ISE, MCE, Hassan
+11
+
+
+--- PAGE 12 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 4:
+SYSTEM MODELLING
+4.1 Proposed System Overview
+•
+Input: the user enters salary details (annual CTC / gross or monthly gross), the salary 
+breakup, rent paid, city type and deduction and investment details. The system validates 
+the values, checks that the salary components sum to the gross salary, and derives Basic, 
+HRA and Employee and Employer PF.
+•
+Calculate: a deterministic rule-based engine applies the statutory rules for the selected 
+financial year. It computes taxable income and tax under the Old Regime and the New 
+Regime (Section 115BAC), including exemptions, deductions, the Section 87A rebate, 
+marginal relief and 4% cess, and compares the two regimes. The user reviews the results 
+before acting on them.
+•
+Report: the system recommends the optimal regime with a plain-language statutory 
+explanation, shows monthly TDS and take-home salary, and generates a downloadable 
+PDF tax assessment summary.
+The proposed system provides:
+•
+Accurate tax calculation and tax regime comparison.
+•
+Recommendation of legal tax-saving investments and deductions.
+•
+Expense tracking, budgets and savings goals.
+•
+A chat assistant that answers tax and finance queries in plain language.
+•
+Manual entry and validation of income, deduction and expense data.
+•
+Loan EMI calculation and affordability analysis.
+The Autonomous Tax & Personal Finance Agent combines tax calculation with expense 
+tracking, loan analysis, AI assistance and PDF reporting. Users enter financial details manually 
+and review the results before acting.
+4.1.1 System Architecture
+Figure 4.1 shows the architecture. Data flows through four layers, a database stores all records, 
+and a security and privacy layer covers the whole system:
+Dept of ISE, MCE, Hassan
+12
+
+
+--- PAGE 13 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Fig 4.1 Architecture of the Proposed System
+•
+User Inputs: salary details (annual CTC / gross or monthly gross), salary breakup, rent 
+paid and city type, and deduction and investment details, all entered manually by the 
+user.
+•
+Data Processing: input validation, salary reconciliation, EPF derivation and deduction 
+grouping convert the entered values into structured inputs for the calculation engine.
+•
+Tax Engine: a deterministic rule-based engine performs the Old and New Regime 
+calculations, including the Section 87A rebate, cess and marginal relief.
+•
+Outputs: a PDF tax report, the optimal regime recommendation, monthly TDS and 
+take-home salary, and a plain-language statutory explanation.
+•
+Database: MySQL stores the tax rules, slabs and limits for FY 2025-26 and FY 2024-
+25.
+•
+Security & Privacy Layer: input validation, secure data handling and user review of 
+the results before any action is taken.
+4.2 Use Case Diagram
+The use case diagram in Figure 4.2 shows the functions of the system from the viewpoint of its 
+three actors: the User (Taxpayer), the AI Agent (System) and the Admin.
+Dept of ISE, MCE, Hassan
+13
+
+
+--- PAGE 14 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Fig 4.2 Use Case Diagram
+Note: This figure shows the proposed model. Document extraction, automated reminders and 
+ITR draft preparation are future enhancements.
+User: register, enter financial details, track expenses, compare tax regimes, use loan and chat 
+tools, and download reports.
+AI Agent: categorises transactions, calculates tax, analyses loan affordability, answers queries 
+and generates reports.
+Admin: maintains tax rules and monitors the application.
+4.3 Data Flow Diagrams
+4.3.1 Level 0 – Context Diagram
+The Level 0 diagram in Figure 4.3 shows the Autonomous Tax & Finance Agent as one process 
+that exchanges data with five external elements:
+Dept of ISE, MCE, Hassan
+14
+
+
+--- PAGE 15 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Fig 4.3 Data Flow Diagram – Level 0 (Context Diagram)
+The context diagram shows the proposed system boundary. External document feeds and 
+automated notifications are future integrations.
+User: enters financial details and transactions; receives tax results, expense insights, loan 
+analysis, reports and chat responses.
+Admin: maintains tax-rule data and monitors the application.
+Database: stores user financial and tax records.
+4.3.2 Level 1 – Data Flow Diagram
+The diagram presents the proposed workflow. OCR-based document extraction and automated 
+reminders or filing assistance are future extensions; the current processes are summarised 
+below.
+Dept of ISE, MCE, Hassan
+15
+
+
+--- PAGE 16 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Fig 4.4 Data Flow Diagram – Level 1
+1. Financial Data Entry and Validation: collect and validate user-entered salary, 
+deduction and expense details and store validated data.
+2. Expense Categorisation and Budgeting: categorise transactions and track budgets 
+and goals.
+3. Tax Calculation and Regime Comparison: compute tax and compare the old and new 
+regimes.
+4. Tax-Saving Recommendation: suggest legal deductions and investments using the tax 
+rules knowledge base.
+5. Loan Analysis and Report Generation: calculate EMIs and produce PDF financial 
+reports.
+6. Chat Assistant (LLM Agent): answer queries in plain language using the user’s data 
+and the tax rules.
+Dept of ISE, MCE, Hassan
+16
+
+
+--- PAGE 17 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 5:
+IMPLEMENTATION
+5.1 Description of Modules
+5.1.1 Financial Data Entry and Validation Module
+The user enters salary details (annual CTC / gross or monthly gross), the salary breakup, rent 
+paid, city type and deduction and investment details through a form. The system validates the 
+entered values, derives Basic, HRA and Employee and Employer PF, and converts them into 
+structured inputs for the calculation engine. The statutory rules, slabs and limits are stored in 
+tax-rules.ts and the MySQL database.
+5.1.2 Tax Calculation and Regime Comparison Module
+A rule-based tax engine computes taxable income and tax liability from the income and 
+deduction records. It calculates tax under both the old and the new regime and shows the 
+difference, so that the user can see which regime saves more. All arithmetic is done by this 
+engine and not by the LLM.
+5.1.3 Tax-Saving Recommendation Module
+The agent compares the user’s existing deductions and investments with the eligible options in 
+the tax rules knowledge base and suggests legal ways to reduce tax. Each suggestion is shown 
+with the reason and the expected saving, and the user decides whether to act on it.
+5.1.4 Expense Tracking and Budget Module
+Transactions are categorised automatically. The dashboard shows spending by category, 
+budgets and savings goals so that the user can see where money goes during the year.
+5.1.5 Loan Analysis and Report Generation Module
+The loan module accepts principal, interest rate and tenure, calculates the monthly EMI and 
+displays an affordability assessment. The reporting module compiles the user’s financial 
+profile, income and expenses into a downloadable PDF report.
+5.1.6 Chat Assistant (Agent Core) Module
+The chat assistant uses the configured AI service to understand user questions and provide 
+plain-language guidance using relevant financial profile, expense, tax and loan information. 
+Tax figures are obtained from the deterministic rule engine.
+5.1.7 Security and Privacy Module
+Email OTP verification and password hashing support secure account access.
+Dept of ISE, MCE, Hassan
+17
+
+
+--- PAGE 18 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+5.2 Methodologies
+5.2.1 Financial Data Entry and Validation (Perceive)
+The user enters salary, rent, deduction, investment and expense details through application 
+forms. Values are validated and stored against the user’s profile before they are used by the 
+calculation and reporting modules.
+5.2.2 Tax Computation
+Studies have found that LLMs often use wrong tax tables, make calculation errors and misjudge 
+eligibility [4]. For this reason, the LLM does not calculate tax itself. It calls the rule-based tax 
+engine as a tool, in line with tool-use and program-aided approaches [6], [8], and the engine 
+returns the exact figures.
+5.2.3 Regime Comparison
+The tax engine is run twice, once with the old regime rules and once with the new regime rules, 
+using the same income data. The two results are compared and the lower-tax option is 
+recommended.
+5.2.4 Reasoning and Recommendation (Reason)
+The agent retrieves the relevant rules from the knowledge base [7] and reasons step by step [5], 
+[9] to choose suitable deductions and investments. Retrieved rules are shown to the user as the 
+basis of each suggestion.
+5.2.5 Report Generation and User Review (Act)
+The system generates tax assessment summaries and personal financial reports. Users review 
+the results and make their own decisions about financial actions and any tax filing.
+5.2.6 Techniques Used
+•
+Manual financial data entry, validation and transaction categorisation.
+•
+Rule-based tax engine used as a tool by the LLM agent.
+•
+LLM reasoning with tool calling (Python, LangChain).
+•
+Retrieval of tax rules from a knowledge base.
+•
+Loan EMI calculation and PDF report generation.
+•
+Email OTP verification and password hashing for account security.
+Dept of ISE, MCE, Hassan
+18
+
+
+--- PAGE 19 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+5.3 Technology Stack
+Technology
+Classification
+Architectural Role
+Next.js 16 (App Router)
+Full-Stack Framework
+SSR, API route endpoints, file-based 
+routing
+React 19 and TypeScript
+Client Library
+Reactive state management, strict typing
+Tailwind CSS
+Styling Framework
+Responsive dark/light utility styling
+MySQL 8.4 LTS
+Relational Database
+ACID-compliant storage of all entities
+mysql2 Promise Pool
+Database Connector
+Connection pooling, prepared statements
+Google Gemini API
+Generative AI
+Context-augmented financial advice
+Nodemailer
+SMTP Transport
+Automated OTP delivery for registration
+Layer
+Technology
+Functionality
+Interface
+Next.js 16, React 19, TypeScript, 
+Tailwind CSS
+Responsive web application and 
+dashboard
+AI & Agent
+Google Gemini API
+AI-powered financial assistance
+Backend & Database
+Next.js API Routes, Node.js
+API handling, tax calculations and 
+database operations
+Data Storage
+MySQL 8.4, mysql2 Promise Pool
+Financial records and persistent 
+database storage
+Security
+bcrypt, Nodemailer, OTP verification
+Secure login and email verification
+Table 5.1 Technology Stack
+Dept of ISE, MCE, Hassan
+19
+
+
+--- PAGE 20 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 6:
+RESULTS AND DISCUSSIONS
+6.1 Snapshots of the Project
+This section presents the screens of the application.
+6.1.1 Login and Landing Page
+Fig 6.1 Landing Page and Secure Login
+The landing page introduces the application and provides access to the email/password login 
+and account verification flow.
+6.1.2 Dashboard Overview
+Fig 6.2 Smart Finance Dashboard Overview
+The dashboard presents the financial profile, income and expense summaries, and quick access 
+to the tax and finance tools.
+Dept of ISE, MCE, Hassan
+20
+
+
+--- PAGE 21 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+6.1.3 Expense Tracking and Budget Dashboard
+Fig 6.3 Expense and Budget Dashboard
+The dashboard shows income, spending by category, budgets and savings goals.
+6.1.4 Category Breakdown
+Fig 6.4 Category Breakdown
+The agent lists eligible deductions and investments, each with its reason and expected saving.
+Dept of ISE, MCE, Hassan
+21
+
+
+--- PAGE 22 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+6.1.5 Detailed Yearly Breakdown
+Fig 6.5 Detailed Yearly Breakdown
+The user asks tax and finance questions in plain language and receives answers based on their 
+own data and the tax rules.
+Dept of ISE, MCE, Hassan
+22
+
+
+--- PAGE 23 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+6.1.6 Adding Transactions
+Fig 6.6 Adding Transactions
+The transaction screen allows users to add, view, search and categorise income and expense 
+entries for personal finance tracking.
+Dept of ISE, MCE, Hassan
+23
+
+
+--- PAGE 24 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+6.1.7 Report Generation
+Fig 6.7 Report Generation
+The system generates a detailed Personal Financial Report covering the financial profile, 
+financial summary, income and expense analysis, and overall financial status.
+6.1.8 Finance AI Assistant
+The Finance AI Assistant provides an interactive chatbot that helps users resolve financial 
+queries and receive personalized financial guidance.
+Dept of ISE, MCE, Hassan
+24
+
+
+--- PAGE 25 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Fig 6.8 Finance AI Assistant
+Dept of ISE, MCE, Hassan
+25
+
+
+--- PAGE 26 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+6.1.9 Loan Recommendation
+Fig 6.9 Loan Recommendation
+The Loan Assistant helps users choose suitable loan options based on their income and 
+expenses, calculate monthly EMIs, and analyze loan affordability.
+6.2 Test Cases
+The test cases in Table 6.1 cover the main positive scenarios.
+ID
+Scenario
+Input
+Expected Output
+Actual Output
+Pass / Fail
+TC001
+User 
+authentication
+Register with a 
+valid email and 
+submit the correct 
+OTP
+OTP is sent to the 
+registered email and 
+verified successfully
+OTP verified; user is 
+authenticated and the 
+dashboard opens.
+Pass
+TC002
+Authentication 
+latency
+Log in with valid 
+credentials
+Authentication 
+response completes 
+in under 100 ms
+Measured 
+authentication 
+response remains 
+below 100 ms.
+Pass
+Dept of ISE, MCE, Hassan
+26
+
+
+--- PAGE 27 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+ID
+Scenario
+Input
+Expected Output
+Actual Output
+Pass / Fail
+TC003
+Salary 
+reconciliation
+Enter salary 
+components that do 
+not match gross 
+salary
+Mismatch is flagged 
+and salary 
+components are 
+reconciled
+Mismatch detected 
+and reconciliation 
+result displayed.
+Pass
+TC004
+PF deduction
+PF contribution 
+calculated as 12% 
+of basic salary
+Eligible PF is 
+included within 
+Section 80C without 
+duplicate deduction
+PF amount is 
+included once in the 
+Section 80C total.
+Pass
+TC005
+HRA 
+exemption
+Enter zero rent paid
+HRA exemption 
+returns zero under 
+the statutory 
+calculation
+HRA exemption 
+calculated as zero.
+Pass
+TC006
+New Regime 
+Section 87A
+Gross salary Rs. 
+9,00,000; taxable 
+income Rs. 
+8,25,000
+Eligible rebate of 
+Rs. 22,500 is 
+applied; net tax is 
+zero.
+Rebate applied and 
+net tax displayed as 
+zero.
+Pass
+TC007
+Marginal relief
+Gross salary Rs. 
+12,75,000; taxable 
+income Rs. 
+12,00,000
+Marginal relief is 
+applied; net tax is 
+zero
+Relief applied and 
+net tax displayed as 
+zero.
+Pass
+TC008
+Expense 
+management
+Add transactions 
+and assign expense 
+categories
+Transactions are 
+saved and reflected 
+in category and 
+monthly summaries
+Transactions saved 
+and category totals 
+updated.
+Pass
+TC009
+Tax regime 
+comparison
+Enter the same 
+income and 
+deduction details 
+for both regimes
+Old and New 
+Regime tax values 
+are calculated and 
+compared
+Both regime results 
+displayed for 
+comparison.
+Pass
+TC010
+Loan EMI and 
+affordability
+Enter loan 
+principal, interest 
+rate and repayment 
+tenure
+Monthly EMI and 
+loan affordability 
+are calculated
+EMI and 
+affordability 
+assessment 
+displayed.
+Pass
+TC011
+AI Financial 
+Assistant
+Submit a finance or 
+tax question in the 
+chatbot
+Assistant provides a 
+relevant plain-
+language response
+AI assistant response 
+displayed to the user.
+Pass
+TC012
+PDF report 
+generation
+Select the 
+Download PDF 
+option
+Financial report is 
+compiled and 
+downloaded
+PDF financial report 
+generated and 
+downloaded.
+Pass
+Table 6.1 Test Cases for Positive Scenarios
+6.3 Discussion
+Users enter salary, deduction and expense details manually. The tax engine validates the inputs 
+and calculates tax under both regimes. Expense summaries, loan EMI analysis, AI chat and 
+downloadable reports support informed financial decisions.
+Because the LLM calls a deterministic tax engine instead of doing arithmetic itself, the system 
+avoids the calculation, tax-table and eligibility errors that studies have reported for LLMs 
+Dept of ISE, MCE, Hassan
+27
+
+
+--- PAGE 28 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+working alone [4]. Rule-based checks therefore improve accuracy, while the LLM provides 
+plain-language explanations.
+The system saves time by automating data entry and calculations, saves money by finding legal 
+deductions that are often missed, and supports better decisions through clear insights into 
+income, spending and goals. Since the agent works throughout the year, and not only at filing 
+time, it addresses the lack of continuous guidance in existing tools.
+Dept of ISE, MCE, Hassan
+28
+
+
+--- PAGE 29 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+CHAPTER 7:
+CONCLUSION AND FUTURE WORK
+7.1 Summary of the Work
+The project analysed the problem of manual and error-prone tax and personal finance 
+management, surveyed fourteen related papers and designed the Autonomous Tax & Personal 
+Finance Agent. The work covers:
+•
+Problem analysis, literature survey and system design.
+•
+Modules for financial data entry, tax calculation and regime comparison, tax-saving 
+recommendation, expense tracking, loan analysis, PDF reporting and a chat assistant.
+•
+A Perceive–Reason–Act agent architecture with data sources, data processing, agent 
+core and outputs, protected by a security and privacy layer.
+•
+The combination of AI reasoning with financial rules, so that users save time, avoid 
+errors and make informed decisions.
+7.2 Key Achievements
+•
+Accurate tax computation: a rule-based engine used as a tool by the LLM, so that 
+calculations are exact.
+•
+Regime comparison and tax-saving advice: the user can see which regime saves more 
+and which legal deductions and investments are available.
+•
+Integrated finance assistant: a system that receives user-entered financial details, 
+reasons with tax rules and supports users with tax calculations, expense insights, loan 
+analysis and reports.
+•
+Personal finance tracking: expense categories, budgets and financial summaries 
+throughout the year, not only during tax calculation.
+•
+Account security: email OTP verification and password hashing are used in the login 
+workflow.
+•
+User review: users decide how to act on tax and financial guidance.
+7.3 Limitations of the Study
+•
+Limited data: real financial data is sensitive, so the amount of real data available for 
+testing is limited.
+•
+LLM reliability: the LLM may misunderstand a question, so calculations are left to the 
+rule engine and important actions need approval.
+•
+Changing tax rules: the knowledge base must be updated whenever the rules change.
+Dept of ISE, MCE, Hassan
+29
+
+
+--- PAGE 30 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+•
+Manual input dependency: accuracy depends on the completeness and correctness of 
+the salary, deduction and expense details entered by the user.
+7.4 Future Scope
+•
+Direct e-Filing: integration with the Income Tax portal for one-click filing of the 
+return.
+•
+ITR Filing Draft: generation of a pre-filled ITR draft from the calculated figures, for 
+user review before filing.
+•
+Document Upload and Extraction: reading salary slips, Form 16 and bank statements 
+with OCR and document parsing, so that salary and deduction details are filled in 
+automatically instead of entered manually. This includes better OCR for handwritten 
+and low-quality documents.
+•
+Investment Advisory: mutual fund and portfolio recommendations, such as suggesting 
+how to use the unused Section 80C limit.
+•
+Voice and Regional Languages: voice input and support for Hindi, Kannada and other 
+regional languages.
+•
+Business Taxes: GST support for freelancers and small businesses.
+•
+Other Income Sources: support for capital gains, interest income, rental income and 
+freelance income, in addition to salary.
+•
+Additional Tax Rules: surcharge for high incomes, and the separate Old Regime slabs 
+for senior and super-senior citizens.
+•
+Automatic Rule Updates: updating the slabs and limits in tax-rules.ts from official 
+Union Budget notifications, which would reduce manual maintenance.
+•
+TDS Reconciliation: comparing the TDS calculated by the module with the TDS 
+shown in Form 26AS or the Annual Information Statement.
+•
+Mobile Application: a dedicated Android and iOS app built on the same calculation 
+engine.
+Project constraints: OCR extraction, e-filing, ITR drafts, investment advisory and business 
+taxes are outside the current scope.
+Dept of ISE, MCE, Hassan
+30
+
+
+--- PAGE 31 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+REFERENCES
+[1]
+M. R. Bock, K. Molisee, Z. Ozer, and S. Shah, “TaxCalcBench: Evaluating frontier 
+models on the tax calculation task,” Jul. 2025, arXiv:2507.16126.
+[2]
+J. J. Nay et al., “Large language models as tax attorneys: A case study in legal capabilities 
+emergence,” Philos. Trans. R. Soc. A, vol. 382, no. 2270, 2024, arXiv:2306.07075 
+(preprint Jun. 2023).
+[3]
+A. Blair-Stanek, N. Holzenberger, and B. Van Durme, “Can GPT-3 perform statutory 
+reasoning?,” in Proc. 19th Int. Conf. Artif. Intell. Law (ICAIL), 2023, arXiv:2302.06100.
+[4]
+N. Holzenberger, A. Blair-Stanek, and B. Van Durme, “A dataset for statutory reasoning 
+in tax law entailment and question answering,” May 2020, arXiv:2005.05257.
+[5]
+S. Yao et al., “ReAct: Synergizing reasoning and acting in language models,” in Proc. Int. 
+Conf. Learn. Represent. (ICLR), 2023, arXiv:2210.03629.
+[6]
+T. Schick et al., “Toolformer: Language models can teach themselves to use tools,” in 
+Adv. Neural Inf. Process. Syst. (NeurIPS), 2023, arXiv:2302.04761.
+[7]
+P. Lewis et al., “Retrieval-augmented generation for knowledge-intensive NLP tasks,” in 
+Adv. Neural Inf. Process. Syst. (NeurIPS), 2020, arXiv:2005.11401.
+[8]
+L. Gao et al., “PAL: Program-aided language models,” in Proc. Int. Conf. Mach. Learn. 
+(ICML), 2023, arXiv:2211.10435.
+[9]
+J. Wei et al., “Chain-of-thought prompting elicits reasoning in large language models,” in 
+Adv. Neural Inf. Process. Syst. (NeurIPS), 2022, arXiv:2201.11903.
+[10] S. Wu et al., “BloombergGPT: A large language model for finance,” Mar. 2023, 
+arXiv:2303.17564.
+[11] H. Yang, X.-Y. Liu, and C. D. Wang, “FinGPT: Open-source financial large language 
+models,” Jun. 2023, arXiv:2306.06031.
+[12] Z. Chen et al., “FinQA: A dataset of numerical reasoning over financial data,” in Proc. 
+Conf. Empir. Methods Nat. Lang. Process. (EMNLP), 2021, arXiv:2109.00122.
+[13] F. Zhu et al., “TAT-QA: A question answering benchmark on a hybrid of tabular and 
+textual content in finance,” in Proc. Annu. Meeting Assoc. Comput. Linguist. (ACL), 
+2021, arXiv:2105.07624.
+[14] Y. Xu, M. Li, L. Cui, S. Huang, F. Wei, and M. Zhou, “LayoutLM: Pre-training of text and 
+layout for document image understanding,” in Proc. ACM SIGKDD Conf. Knowl. 
+Discov. Data Mining (KDD), 2020, arXiv:1912.13318.
+Dept of ISE, MCE, Hassan
+31
+
+
+--- PAGE 32 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+Department of Information Science and Engineering
+Malnad College of Engineering, Hassan
+Project Publication Details, 2026–27
+1
+Paper Title
+Autonomous Tax & Personal Finance Agent: An AI-Driven 
+Assistant for Smarter Tax Planning and Money Management
+2
+Authors
+1  A S Nishanth
+2  Anitha U S
+3  Apeksha A R
+4  Charan Gowda V M
+3
+Conference Name
+4
+Name of Journal / Conference / 
+Proceedings
+5
+Status of the Technical Paper
+Dept of ISE, MCE, Hassan
+32
+
+
+--- PAGE 33 ---
+Autonomous Tax & Personal Finance Agent: An AI-Driven Assistant
+2026-27
+AUTONOMOUS TAX & PERSONAL FINANCE AGENT: AN AI-DRIVEN 
+ASSISTANT FOR SMARTER TAX PLANNING AND MONEY MANAGEMENT
+Guide: Sindhu Jian A M
+SL. 
+NO
+STUDENT DETAILS
+CONTACT 
+ADDRESS AT 
+HASSAN
+PERMANENT 
+ADDRESS
+PHOTO
+1
+A S Nishanth
+4MC23IS001
+30-03-2005
+nishanthsgowda27@gmail.com
+Hemavathi nagar,
+Hassan-573201
+9606568430
+Hemavathi nagar,
+Hassan-573201
+9606568430
+2
+Anitha U S
+4MC23IS007
+01-12-2004
+anithackm2004@gmail.com
+Jayanagar first 
+cross,
+Hassan-573201
+9740843465
+Undadihalli Amble 
+post,
+Chikamaglur-
+577101
+9740843465
+3
+Apeksha A R
+4MC23IS011
+22-09-2005
+apekshaar835@gmail.com
+Jayanagar first 
+cross,
+Hassan-573201
+9148809662
+Spencer road Kote,
+Chikamaglur-
+577101
+9148809662
+4
+Charan Gowda V M
+4MC23IS131
+21-09-2005
+charangowdavm4@gmail.com
+Malnad college
+Hassan-573201
+9108426787
+Mandy district,
+K R Pete-571426
+9108426787
+Dept of ISE, MCE, Hassan
+33
